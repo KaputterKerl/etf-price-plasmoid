@@ -42,6 +42,23 @@ Right-click the widget → *Configure ETF Price…*:
 
 Changes apply immediately, no restart needed.
 
+### Popular tickers
+
+All accumulating (Acc) UCITS ETFs, verified to return data from Yahoo Finance in the listed currency.
+
+| ETF | EUR | USD |
+|-----|-----|-----|
+| Amundi Prime All Country World | `WEBN.DE` | `WEBQ.DE` |
+| Vanguard FTSE All-World | `VWCE.DE` | `VWRA.L` |
+| iShares Core MSCI World | `EUNL.DE` | `IWDA.L` |
+| Xtrackers MSCI World | `XDWD.DE` | `XDWD.L` |
+| iShares Core S&P 500 | `SXR8.DE` | `CSPX.L` |
+| Vanguard S&P 500 | `VUAA.DE` | `VUAA.L` |
+| iShares Core MSCI EM IMI | `EMIM.AS` | `EIMI.L` |
+
+The USD lines trade in London (`.L`). Don't mix them up with the GBP lines (e.g. `SWDA.L`, `EMIM.L`
+quote in pence).
+
 ## Data source and limitations
 
 Prices come from Yahoo Finance's unofficial chart endpoint. It is undocumented and may
