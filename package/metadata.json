@@ -1,0 +1,14 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "org.local.etfprice",
+    "Name": "ETF Price",
+    "Description": "Shows the live price and daily change of an ETF in the panel",
+    "Icon": "office-chart-line",
+    "Version": "1.0",
+    "Authors": [{"Name": "ETF Price contributors"}],
+    "Category": "Online Services",
+    "License": "MIT"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
