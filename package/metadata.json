@@ -6,9 +6,15 @@
     "Description": "Shows the live price and daily change of an ETF in the panel",
     "Icon": "office-chart-line",
     "Version": "1.0",
-    "Authors": [{"Name": "ETF Price contributors"}],
+    "Authors": [
+      {
+        "Name": "KaputterKerl"
+      }
+    ],
     "Category": "Online Services",
-    "License": "MIT"
+    "License": "MIT",
+    "Website": "https://github.com/KaputterKerl/etf-price-plasmoid",
+    "BugReportUrl": "https://github.com/KaputterKerl/etf-price-plasmoid/issues"
   },
   "X-Plasma-API-Minimum-Version": "6.0"
 }
