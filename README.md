@@ -27,20 +27,20 @@ plasmashell --replace &                       # or log out and back in
 
 Then right-click the panel → *Add Widgets…* → search for **ETF Price** → drag it onto the panel.
 
-Uninstall: `kpackagetool6 -t Plasma/Applet -r org.local.etfprice`
+Uninstall: `kpackagetool6 -t Plasma/Applet -r io.github.kaputterkerl.etfprice`
 
 ## Configure
 
-Edit the top of `package/contents/ui/main.qml` (or the installed copy in
-`~/.local/share/plasma/plasmoids/org.local.etfprice/contents/ui/main.qml`):
+Right-click the widget → *Configure ETF Price…*:
 
-| Property    | Default       | Meaning                                                      |
-|-------------|---------------|--------------------------------------------------------------|
-| `ticker`    | `WEBQ.DE`     | Yahoo Finance symbol, e.g. `WEBN.DE` (EUR), `VWCE.DE`, `AAPL` |
-| `title`     | Amundi Prime… | Tooltip heading                                              |
-| `refreshMs` | `300000`      | Refresh interval in milliseconds                             |
+- **Yahoo Finance ticker** – default `WEBQ.DE` (USD). Use `WEBN.DE` for the EUR line, or any
+  other symbol such as `VWCE.DE` or `AAPL`. The currency symbol follows the data automatically.
+  Find tickers by searching the ETF name or ISIN on [finance.yahoo.com](https://finance.yahoo.com);
+  the symbol is shown next to the name. Exchange suffixes: `.DE` Xetra, `.L` London, `.AS` Amsterdam.
+- **Tooltip title** – optional; by default the fund name from Yahoo is shown.
+- **Refresh interval** – in minutes (default 5).
 
-Restart Plasma afterwards: `plasmashell --replace &`
+Changes apply immediately, no restart needed.
 
 ## Data source and limitations
 

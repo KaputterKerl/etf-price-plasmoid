@@ -1,7 +1,7 @@
 {
   "KPackageStructure": "Plasma/Applet",
   "KPlugin": {
-    "Id": "org.local.etfprice",
+    "Id": "io.github.kaputterkerl.etfprice",
     "Name": "ETF Price",
     "Description": "Shows the live price and daily change of an ETF in the panel",
     "Icon": "office-chart-line",

@@ -2,24 +2,27 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PC
+import org.kde.kirigami as Kirigami
 
 PlasmoidItem {
     id: root
 
-    // Yahoo Finance ticker. WEBQ.DE = Amundi Prime All Country World Acc, USD, Xetra.
-    // EUR line: WEBN.DE. The currency symbol follows the ticker automatically.
-    readonly property string ticker: "WEBQ.DE"
-    readonly property string title: "Amundi Prime All Country World (Acc)"
-    readonly property int refreshMs: 300000 // 5 minutes
+    // Settings: right-click the widget -> Configure. Defaults live in contents/config/main.xml.
+    readonly property string ticker: Plasmoid.configuration.ticker.trim() || "WEBQ.DE"
+    readonly property int refreshMs: Math.max(1, Plasmoid.configuration.refreshMin) * 60000
+    onTickerChanged: { price = "…"; name = ""; refresh() }
 
+    property string name: ""
     property string price: "…"
     property real chg: 0   // day, %
+    property bool noTradeYet: false // session open, but no trade yet today
     property real wk: 0    // 7 days, %
     property real yr: 0    // 1 year, %
 
     function pct(v) { return (v >= 0 ? "+" : "") + v.toFixed(2) + " %" }
-    readonly property string summary: price + "  " + pct(chg)
-    readonly property color tint: chg >= 0 ? "#2ecc71" : "#e74c3c"
+    readonly property string dayText: noTradeYet ? "–" : pct(chg)
+    readonly property string summary: noTradeYet ? price : price + "  " + dayText
+    readonly property color tint: noTradeYet ? Kirigami.Theme.textColor : chg >= 0 ? "#2ecc71" : "#e74c3c"
 
     function refresh() {
         const x = new XMLHttpRequest()
@@ -31,6 +34,10 @@ PlasmoidItem {
                 const n = p.toFixed(2)
                 price = ({ USD: "$" + n, GBP: "£" + n, EUR: n + " €" })[m.currency] || n + " " + m.currency
                 chg = m.regularMarketChangePercent
+                name = m.longName || m.symbol
+                // Yahoo reports 0.00 % between session open and the first trade of the day.
+                const open = m.currentTradingPeriod && m.currentTradingPeriod.regular.start
+                noTradeYet = !!open && Date.now() / 1000 >= open && m.regularMarketTime < open
                 const weekAgo = t[t.length - 1] - 7 * 86400
                 let w = null, y = null
                 for (let i = 0; i < t.length; i++) {
@@ -48,8 +55,8 @@ PlasmoidItem {
     }
     Timer { interval: root.refreshMs; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refresh() }
 
-    toolTipMainText: title
-    toolTipSubText: "Day: " + pct(chg) + "\nWeek: " + pct(wk) + "\nYear: " + pct(yr)
+    toolTipMainText: Plasmoid.configuration.title || name
+    toolTipSubText: "Day: " + dayText + "\nWeek: " + pct(wk) + "\nYear: " + pct(yr)
 
     compactRepresentation: MouseArea {
         Layout.minimumWidth: lbl.implicitWidth + 12
